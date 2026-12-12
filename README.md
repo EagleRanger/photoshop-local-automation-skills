@@ -14,16 +14,17 @@ Photoshop 自动化 Skill：安全本地控制、位图语义拆层、文字重�
 - [photoshop-ai-layer-production](skills/photoshop-ai-layer-production/SKILL.md)
 - [photoshop-raster-to-layered-psb](skills/photoshop-raster-to-layered-psb/SKILL.md)
 
+## v1.0.1 更新
+
+普通文档编辑使用 photoshop-local-automation。位图拆层先由 photoshop-raster-to-layered-psb 明确原图、分区与图层映射。需要模型参与时，再交给 photoshop-ai-layer-production。交接时核对原图指纹、允许推断范围、输出副本和重开记录。
+
 ## 下载与安装
 
-从[本项目 Release](https://github.com/EagleRanger/photoshop-local-automation-skills/releases/latest) 下载独立 ZIP，解压后运行：
+从[本项目发布页](https://github.com/EagleRanger/photoshop-local-automation-skills/releases/latest) 下载 Assets 下的安装 ZIP。核对 SHA-256 并在空目录解压。进入含 `distribution.json` 的目录，运行 `python -B verify_distribution.py` 验证安装包。
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -All
-```
+在包根使用 PowerShell 7 运行 `pwsh -File .\install.ps1 -All -WhatIf`。安装器会先检查所有选中组件。确认无冲突后去掉 `-WhatIf` 安装。可用 `-Skill` 选装，用 `-Destination` 指定空目录。
 
-安装器只复制本仓库的 3 个 Skill，可通过 `-Skill` 选装或 `-Destination` 指定目录。
-相同内容重复安装不变，已有不同版本拒绝覆盖；`-WhatIf` 仅预览。不启动应用、不登录、不修改其他 Skill，不自动安装软件、后端或大模型。
+升级前请先在独立目录试装。备份后将旧版移出 Skill 搜索路径，再安装新版。需要回滚时将新版移出并放回原备份。保留本机定制和数据。
 
 ## 使用条件与边界
 
@@ -35,4 +36,4 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -All
 
 见 [分项许可与来源](LICENSES.md)，以及各 Skill 保留的第三方说明。本包不含账号、密码、API 密钥、Cookie、生产图纸、私人日志和本机缓存。
 
-EagleRanger 提出需求和验收；OpenAI Codex 协助整理、包装与校审。控制逻辑沿用已审查版本，本次只拆分发布结构。
+EagleRanger 提出需求和验收；OpenAI Codex 协助整理、包装与校审。本次仅进行离线安装和合成分层验证。

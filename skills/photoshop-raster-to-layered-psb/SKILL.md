@@ -3,6 +3,15 @@ name: photoshop-raster-to-layered-psb
 description: Convert one or more flat raster images into original-size editable Photoshop PSD or PSB files with auditable semantic layers, repaired backgrounds, extracted editable text, local font-library matching, and print-ready JPEG copies. Use for AI拆图、地图或版式图分层、图例蒙版移除补全、文字转真实Photoshop文字层、或批量JPG到可编辑PSB。Do not use for a simple one-layer photo retouch.
 ---
 
+## 选择处理入口
+
+- 已打开文档的普通编辑、另存和重开由 photoshop-local-automation 处理，不加载生成模型。
+- 从位图开始的拆层需求由 photoshop-raster-to-layered-psb 先核原图、区域、图层及验收约束。
+- 明确允许生成式补全或已有 AI 分层素材时，使用 photoshop-ai-layer-production 的环境检查、层映射和组装流程。缺少 ComfyUI、模型或硬件时报告具体缺口，保留普通编辑路线。
+
+交接只传原图 SHA-256、尺寸、图层映射、允许推断区域、输出副本和重开验收证据。每次只保留一个写入者。例如 3000 × 2000 像素的海报，先列背景、标题、标志三层，只有获准遮挡区域可生成，最终逐层开关并重开检查文字可编辑性。
+
+
 # 位图拆层生成可编辑 PSB
 
 Produce a usable editing master, not a stack of visually similar opaque images. Preserve the source, isolate inferred content, and state what remains uncertain.

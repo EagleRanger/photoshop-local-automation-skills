@@ -3,6 +3,15 @@ name: photoshop-local-automation
 description: Safely control a user-opened Photoshop on Windows through local automation, including document identity checks, reversible layer edits, save-as or authorized saves, and reopen verification. Use for live Photoshop editing, connection tests, layer creation, drawing, text-item edits, or Photoshop automation troubleshooting. Do not use for file-only raster processing that does not require a live Photoshop document.
 ---
 
+## 选择处理入口
+
+- 已打开文档的普通编辑、另存和重开由 photoshop-local-automation 处理，不加载生成模型。
+- 从位图开始的拆层需求由 photoshop-raster-to-layered-psb 先核原图、区域、图层及验收约束。
+- 明确允许生成式补全或已有 AI 分层素材时，使用 photoshop-ai-layer-production 的环境检查、层映射和组装流程。缺少 ComfyUI、模型或硬件时报告具体缺口，保留普通编辑路线。
+
+交接只传原图 SHA-256、尺寸、图层映射、允许推断区域、输出副本和重开验收证据。每次只保留一个写入者。例如 3000 × 2000 像素的海报，先列背景、标题、标志三层，只有获准遮挡区域可生成，最终逐层开关并重开检查文字可编辑性。
+
+
 # Photoshop 本地自动化控制
 
 Use the current user instruction and the live Photoshop document as task-time authority. Treat connection, read, write, save, reopen, and visual acceptance as separate outcomes.

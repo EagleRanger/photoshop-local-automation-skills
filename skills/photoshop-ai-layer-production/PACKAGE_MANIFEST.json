@@ -1,8 +1,8 @@
 {
   "schema": "photoshop_ai_layer_skill_package_v1",
-  "generated_at": "2026-10-12T10:56:55.155285+00:00",
+  "generated_at": "2026-12-12",
   "file_count": 37,
-  "total_bytes": 109414,
+  "total_bytes": 110209,
   "files": [
     {
       "path": "agents/openai.yaml",
@@ -176,8 +176,8 @@
     },
     {
       "path": "SKILL.md",
-      "bytes": 5609,
-      "sha256": "a922f6f0251e25a6c4edc541459758af8b50edcde3a18ffe32b8af0ebc746c66"
+      "bytes": 6404,
+      "sha256": "22ed1aca0a94124e0e966d81c50c24af56b77ab262ddd9ff366096302877c33f"
     },
     {
       "path": "tests/smoke_test.py",
@@ -189,5 +189,6 @@
       "bytes": 780,
       "sha256": "83fea76377543a0db9c399d85765d8ab55058db7259a50032411bfac40f12a04"
     }
-  ]
+  ],
+  "snapshot": "v1.0.1"
 }
