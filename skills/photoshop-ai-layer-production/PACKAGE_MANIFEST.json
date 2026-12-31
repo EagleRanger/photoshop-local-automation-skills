@@ -1,8 +1,8 @@
 {
   "schema": "photoshop_ai_layer_skill_package_v1",
-  "generated_at": "2026-12-12",
-  "file_count": 37,
-  "total_bytes": 110209,
+  "generated_at": "2026-12-31",
+  "file_count": 38,
+  "total_bytes": 130826,
   "files": [
     {
       "path": "agents/openai.yaml",
@@ -51,13 +51,13 @@
     },
     {
       "path": "references/manifest-schema.md",
-      "bytes": 2075,
-      "sha256": "a7463712eea9ca4cdb6d83a9c65809b3382c04055230b095b51506f95b073e0f"
+      "bytes": 2776,
+      "sha256": "e611c039adc7bf898108ccba8ac3d70b480f6ef9664e4e7972e9542f616ecc66"
     },
     {
       "path": "references/text-reconstruction.md",
-      "bytes": 2408,
-      "sha256": "997b446b092f0420bff5ec83d0c4d6516d93c2c45279f620c57db427b315b504"
+      "bytes": 2752,
+      "sha256": "a8c1cac3c806e0ab323bce514414dae0c3d5452add8bb707b4f4a8d316832e05"
     },
     {
       "path": "requirements-verified-cu126.txt",
@@ -66,8 +66,8 @@
     },
     {
       "path": "scripts/assemble_photoshop_document.ps1",
-      "bytes": 7402,
-      "sha256": "c80302fa3662e693b0c7d8a7c47e95c3b3eec9837fbe49d2d4d24082121f87b4"
+      "bytes": 11819,
+      "sha256": "7209b989b889e2dd4a04a3e436aa7f10bc61931768b952b5e2bb5e7deaa476c5"
     },
     {
       "path": "scripts/bootstrap.ps1",
@@ -91,8 +91,8 @@
     },
     {
       "path": "scripts/export_print_jpeg.py",
-      "bytes": 2824,
-      "sha256": "19a3f8179b2aed6ad38812bf0a6443a351579ef21e72c24406297eea8abd7521"
+      "bytes": 3503,
+      "sha256": "e191511a85c1393302cfe4580c0c56e27a6841efb67691fed9a4a9e8b100a00f"
     },
     {
       "path": "scripts/inventory_sources.py",
@@ -101,18 +101,23 @@
     },
     {
       "path": "scripts/make_contact_sheet.py",
-      "bytes": 2085,
-      "sha256": "0129187ac006ef1705bbaf86b7cbd17983282871db4cd032b3a06afb5571a26f"
+      "bytes": 2749,
+      "sha256": "91b40bf30b7eded53b2dd4e2e1dfcd79824c07b416c8bb7e4213fa1b0070bffc"
     },
     {
       "path": "scripts/restore_original_size_layers.py",
-      "bytes": 2922,
-      "sha256": "3c4fd60331d6f0edfa1c3376a858834019b9adfec65c4b9996e2fbfc6aa88f83"
+      "bytes": 7392,
+      "sha256": "9c389af4b822bf6e977cfc7434fdafb6eb225629cfcf3d954dc9fcb475503294"
     },
     {
       "path": "scripts/run_qwen_layered.py",
       "bytes": 7320,
       "sha256": "a44f242da9cfd6062238b39d6cb5932bfcc72b8ccef24f28b25d1757acb2b5d2"
+    },
+    {
+      "path": "scripts/staged_file.py",
+      "bytes": 643,
+      "sha256": "9dcc774da710e7077f4e0ae1977085794cd161cc555bfcbf0f5b2ac60548f0bf"
     },
     {
       "path": "scripts/start_comfyui.ps1",
@@ -131,8 +136,8 @@
     },
     {
       "path": "scripts/text/fit_text_fonts.py",
-      "bytes": 6857,
-      "sha256": "18506556ec120c39cee569603ba696606d1c46368638fc9b9e93e7247aa1a414"
+      "bytes": 9109,
+      "sha256": "8ac9b0abb075795bc70585b93e792f46ea85c8965848134541f4d41cb8b3eb9d"
     },
     {
       "path": "scripts/text/paddle_ocr_extract.py",
@@ -156,8 +161,8 @@
     },
     {
       "path": "scripts/validate_production_manifest.py",
-      "bytes": 5486,
-      "sha256": "2f4e4077e7672c3557f45ffe55cffaaf3010992b26cb2d07712d4c42a315a890"
+      "bytes": 7607,
+      "sha256": "6fb9edb385439c57ef908d51cac339b9d36bc8cd8d9868b4800f666e320a4fa1"
     },
     {
       "path": "scripts/verify_bundle.py",
@@ -166,13 +171,13 @@
     },
     {
       "path": "scripts/verify_delivery.py",
-      "bytes": 2394,
-      "sha256": "f8b66b494613a802e426a75f721c87256690153c1943e48cbf97d43a4c4e108c"
+      "bytes": 4915,
+      "sha256": "201c6b23cdad72d669ef6588b9d3c34f78775c0f328aeedbfdae6484e65b394f"
     },
     {
       "path": "scripts/verify_recomposition.py",
-      "bytes": 2330,
-      "sha256": "6ff06f88824dbf72bafab31321703b1f19102aaa857d54f53acb65e8e3ec8a79"
+      "bytes": 4135,
+      "sha256": "13865cd54f510cd90ac8acf682f8f065173c3d181ba204bfa487bc6872bfd404"
     },
     {
       "path": "SKILL.md",
@@ -190,5 +195,5 @@
       "sha256": "83fea76377543a0db9c399d85765d8ab55058db7259a50032411bfac40f12a04"
     }
   ],
-  "snapshot": "v1.0.1"
+  "snapshot": "v1.0.3"
 }

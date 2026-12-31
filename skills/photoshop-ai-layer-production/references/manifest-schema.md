@@ -60,6 +60,10 @@
 
 ## 状态规则
 
+默认只预检。复核已验收的版本用 `validate_production_manifest.py <清单> --require-complete --expected-manifest-sha256 <原验收独立留存的清单SHA256>`。填写 output.sha256、原图和各资产指纹，已有 status 必须为 accepted；授权必须是真布尔值。不得用待查文件现场计算的指纹代替先前证据。
+
+`verify_delivery.py <原组装任务单>` 比对同次 v2 回执、源图、任务字节、已选素材、输出文件和保存重开标记；使用恢复清单时还要比对 inventory_sha256。仅证明文件对应，不验证原生蒙版或文字、不产生视觉结论。原文件或回执缺失、同长换件、旧 v1 均留待核实。
+
 - `prepared`：源图、输出和资产已冻结，但未写入 Photoshop。
 - `written`：预期图层或像素已在目标文档观察到，但不表示已保存。
 - `saved`：授权路径存在且保存状态成立，但未证明重开结构。

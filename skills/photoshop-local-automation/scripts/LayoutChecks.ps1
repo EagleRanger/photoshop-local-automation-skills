@@ -49,12 +49,18 @@ function Compare-LayoutText($reference, $current) {
             if (-not $original.PSObject.Properties[$field]) { continue }
             $expected = $original.$field
             $observed = $actual.$field
-            if (($null -eq $expected) -ne ($null -eq $observed) -or
+            if (-not $actual.PSObject.Properties[$field] -or
+                ($null -eq $expected) -ne ($null -eq $observed) -or
+                ($null -ne $expected -and (-not [double]::IsFinite([double]$expected) -or -not [double]::IsFinite([double]$observed))) -or
                 [Math]::Abs([double]$expected - [double]$observed) -gt 0.01) {
                 $diffs.Add("$label / $field")
             }
         }
         foreach ($field in 'position','bounds','box') {
+            if ($original.PSObject.Properties[$field] -and !$actual.PSObject.Properties[$field]) {
+                $diffs.Add("$label / $field")
+                continue
+            }
             $expected = $original.$field
             $observed = $actual.$field
             if ($null -eq $expected -and $null -eq $observed) { continue }
@@ -63,7 +69,9 @@ function Compare-LayoutText($reference, $current) {
                 continue
             }
             for ($i=0; $i -lt $expected.Count; $i++) {
-                if ([Math]::Abs([double]$expected[$i] - [double]$observed[$i]) -gt 1) {
+                if ($null -eq $expected[$i] -or $null -eq $observed[$i] -or
+                    -not [double]::IsFinite([double]$expected[$i]) -or -not [double]::IsFinite([double]$observed[$i]) -or
+                    [Math]::Abs([double]$expected[$i] - [double]$observed[$i]) -gt 1) {
                     $diffs.Add("$label / $field[$i]")
                 }
             }

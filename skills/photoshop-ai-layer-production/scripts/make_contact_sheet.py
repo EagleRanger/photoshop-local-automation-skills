@@ -3,8 +3,11 @@ from __future__ import annotations
 import argparse
 import math
 from pathlib import Path
+from runpy import run_path
 
 from PIL import Image, ImageDraw, ImageFont
+
+staged_new = run_path(str(Path(__file__).resolve().with_name("staged_file.py")))["staged_new"]
 
 
 def checker(size: tuple[int, int], cell: int = 24) -> Image.Image:
@@ -24,28 +27,36 @@ def main() -> int:
     parser.add_argument("--thumb", type=int, default=420)
     parser.add_argument("--columns", type=int, default=3)
     args = parser.parse_args()
-    paths = sorted(args.layers_dir.rglob("*.png"))
+    root = args.layers_dir.resolve()
+    layers = root / "layers" if (root / "layers").is_dir() else root
+    paths = sorted(layers.glob("*.png"))
     if not paths:
         raise RuntimeError("No PNG outputs found")
-    tiles = []
-    for path in paths:
+    if layers != root:
+        paths.extend(sorted((root / "full").glob("*.png")))
+    if args.output.exists() or args.output.resolve().parent in {layers, root / "full"}:
+        raise ValueError("Create the contact sheet outside the inputs at a new path")
+    if args.thumb <= 0 or args.columns <= 0: parser.error("thumb and columns must be positive")
+    rows=math.ceil(len(paths)/args.columns)
+    sheet=Image.new("RGB",(args.columns*args.thumb,rows*(args.thumb+44)),"white")
+    board=checker((args.thumb,args.thumb))
+    font=ImageFont.load_default()
+    for number, path in enumerate(paths, 1):
         with Image.open(path) as opened:
             rgba = opened.convert("RGBA")
             rgba.thumbnail((args.thumb, args.thumb), Image.Resampling.LANCZOS)
-            bg = checker((args.thumb, args.thumb))
+            col=(number-1)%args.columns*args.thumb
+            row=(number-1)//args.columns*(args.thumb+44)
+            sheet.paste(board,(col,row))
             x = (args.thumb - rgba.width) // 2
             y = (args.thumb - rgba.height) // 2
-            bg.paste(rgba, (x, y), rgba)
-            tile = Image.new("RGB", (args.thumb, args.thumb + 44), "white")
-            tile.paste(bg, (0, 0))
-            ImageDraw.Draw(tile).text((8, args.thumb + 10), path.name, fill="black", font=ImageFont.load_default())
-            tiles.append(tile)
-    rows = math.ceil(len(tiles) / args.columns)
-    sheet = Image.new("RGB", (args.columns * args.thumb, rows * (args.thumb + 44)), "white")
-    for index, tile in enumerate(tiles):
-        sheet.paste(tile, ((index % args.columns) * args.thumb, (index // args.columns) * (args.thumb + 44)))
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    sheet.save(args.output, quality=92, subsampling=0)
+            sheet.paste(rgba,(col+x,row+y),rgba)
+            label = "FULL" if path.parent != layers else f"{number:03d}"
+            caption=Image.new("RGB",(args.thumb,44),"white")
+            ImageDraw.Draw(caption).text((8,10),f"{label}  {path.name}",fill="black",font=font)
+            sheet.paste(caption,(col,row+args.thumb))
+    with staged_new(args.output) as new:
+        sheet.save(new,quality=92,subsampling=0)
     print(args.output.resolve())
     return 0
 
