@@ -1,5 +1,7 @@
 {
   "schema": "photoshop_ai_layer_map_v1",
+  "source_sha256": "replace with the frozen source SHA-256",
+  "run_id": "replace with the reviewed Qwen receipt run_id",
   "notes": "Layer indexes are one-based after the regenerated full image has been removed. Inspect the contact sheet for every source image.",
   "layers": [
     {

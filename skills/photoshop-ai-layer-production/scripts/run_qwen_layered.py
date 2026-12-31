@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import shutil
 import time
@@ -8,6 +9,8 @@ import urllib.error
 import urllib.request
 import uuid
 from pathlib import Path
+
+from PIL import Image
 
 
 DIFFUSION = "qwen_image_layered_fp8mixed.safetensors"
@@ -56,6 +59,38 @@ def workflow(args: argparse.Namespace, input_name: str, prefix: str) -> dict:
     }
 
 
+def sha256(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def collect(record, root, run_id, count):
+    status = record.get("status", {})
+    if status.get("status_str") != "success" or status.get("completed") is not True:
+        raise RuntimeError("Unconfirmed completion; inspect this prompt before retrying")
+    files = []
+    seen = set()
+    size = None
+    for node, category, expected in (("18", "layers", count), ("21", "full", 1)):
+        items = record.get("outputs", {}).get(node, {}).get("images", [])
+        if len(items) != expected:
+            raise ValueError(f"Node {node}: expected {expected} {category}, got {len(items)}")
+        folder = root / run_id / category
+        for item in items:
+            path = (root / item["subfolder"] / item["filename"]).resolve(strict=True)
+            if (item.get("type") != "output" or path.parent != folder or path in seen
+                    or path.suffix.lower() != ".png" or path.name != item["filename"]):
+                raise ValueError(f"Unexpected or repeated {category} file: {path}")
+            with Image.open(path) as image:
+                size = size or image.size
+                if image.format != "PNG" or image.size != size or (node == "18" and image.mode != "RGBA"):
+                    raise ValueError(f"Invalid model output: {path}")
+                image.load()
+            seen.add(path)
+            files.append((node, category, path))
+    return files
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run Qwen-Image-Layered through a local ComfyUI API.")
     parser.add_argument("--comfy-root", type=Path, required=True)
@@ -79,17 +114,25 @@ def main() -> int:
         raise FileNotFoundError(source)
     if not (comfy / "main.py").is_file():
         raise FileNotFoundError(f"Not a ComfyUI root: {comfy}")
+    if args.layers < 1:
+        parser.error("--layers must be positive")
+    if args.save_request and (args.save_request.exists() or args.save_request.resolve() == destination / "receipt.json"):
+        parser.error("--save-request must use a new, separate file")
+    destination.mkdir(parents=True, exist_ok=False)
     run_id = "ps-ai-layer-" + uuid.uuid4().hex[:12]
     input_name = run_id + source.suffix.lower()
     comfy_input = comfy / "input" / input_name
     comfy_input.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(source, comfy_input)
+    with source.open("rb") as src, comfy_input.open("xb") as dst:
+        shutil.copyfileobj(src, dst)
+    source_hash = sha256(comfy_input)
 
     graph = workflow(args, input_name, run_id)
     payload = {"prompt": graph, "client_id": run_id}
     request_path = args.save_request or destination / "request.json"
     request_path.parent.mkdir(parents=True, exist_ok=True)
-    request_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    with request_path.open("x", encoding="utf-8") as stream:
+        json.dump(payload, stream, ensure_ascii=False, indent=2)
     response = request_json(args.server.rstrip("/") + "/prompt", payload)
     prompt_id = response["prompt_id"]
     print(json.dumps({"status": "queued", "prompt_id": prompt_id, "run_id": run_id}, ensure_ascii=False))
@@ -109,22 +152,20 @@ def main() -> int:
     if record is None:
         raise TimeoutError(f"Workflow did not finish in {args.timeout} seconds")
 
-    destination.mkdir(parents=True, exist_ok=True)
+    files = collect(record, (comfy / "output").resolve(), run_id, args.layers)
+    if sha256(source) != source_hash:
+        raise RuntimeError("Source changed during inference; reconcile this run")
     copied = []
-    for node_id, node_output in record.get("outputs", {}).items():
-        for item in node_output.get("images", []):
-            kind = item.get("type", "output")
-            if kind != "output":
-                continue
-            source_file = comfy / "output" / item.get("subfolder", "") / item["filename"]
-            category = "layers" if node_id == "18" else "full"
-            target_folder = destination / category
-            target_folder.mkdir(parents=True, exist_ok=True)
-            target = target_folder / item["filename"]
-            shutil.copy2(source_file, target)
-            copied.append({"node": node_id, "category": category, "path": str(target), "bytes": target.stat().st_size})
-    receipt = {"schema": "qwen_layered_run_receipt_v1", "status": "success", "prompt_id": prompt_id, "run_id": run_id, "source": str(source), "parameters": {"max_dimension": args.max_dimension, "layers": args.layers, "steps": args.steps, "cfg": args.cfg, "seed": args.seed}, "outputs": copied}
-    (destination / "receipt.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2), encoding="utf-8")
+    for node_id, category, source_file in files:
+        target = destination / category / source_file.name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with source_file.open("rb") as src, target.open("xb") as dst:
+            shutil.copyfileobj(src, dst)
+        copied.append({"node": node_id, "category": category, "path": str(target),
+                       "bytes": target.stat().st_size, "sha256": sha256(target)})
+    receipt = {"schema": "qwen_layered_run_receipt_v1", "status": "success", "prompt_id": prompt_id, "run_id": run_id, "source": str(source), "source_sha256": source_hash, "parameters": {"max_dimension": args.max_dimension, "layers": args.layers, "steps": args.steps, "cfg": args.cfg, "seed": args.seed}, "outputs": copied}
+    with (destination / "receipt.json").open("x", encoding="utf-8") as stream:
+        json.dump(receipt, stream, ensure_ascii=False, indent=2)
     print(json.dumps(receipt, ensure_ascii=False, indent=2))
     return 0
 

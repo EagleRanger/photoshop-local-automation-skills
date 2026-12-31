@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 import sys
@@ -35,6 +36,8 @@ def main() -> int:
         Image.alpha_composite(bottom, top).save(full_dir / "full_00001_.png")
         mapping = {
             "schema": "photoshop_ai_layer_map_v1",
+            "source_sha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),
+            "input_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in layers_dir.glob("*.png")},
             "layers": [
                 {"index": 1, "name": "背景", "mode": "ai_rgba", "group": "底图", "ai_inferred": True},
                 {"index": 2, "name": "前景", "mode": "original_rgb_masked", "group": "前景", "ai_inferred": False},

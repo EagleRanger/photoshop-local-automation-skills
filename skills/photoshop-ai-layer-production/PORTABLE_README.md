@@ -67,7 +67,7 @@ D:\PS-AI-Runtime\venv\Scripts\python.exe .\scripts\make_contact_sheet.py `
   C:\work\qwen_layers C:\work\contact.jpg
 ```
 
-4. 复制 `examples/layer-map.example.json`，按该图真实层序填写；再生成原尺寸资产：
+4. 复制 `examples/layer-map.example.json`，按实际层序填写。对照原图确认回执中的 source_sha256。模型输出需填写同轮 receipt.json 中的 run_id，传入含该回执的运行根目录。手动分层时去掉 run_id，在 input_sha256 中列出独立核准的每个输入 PNG 文件名与 SHA-256。组装任务的 asset_receipt 指向恢复目录生成的 receipt.json。使用新目录生成原尺寸资产。
 
 ```powershell
 D:\PS-AI-Runtime\venv\Scripts\python.exe .\scripts\restore_original_size_layers.py `

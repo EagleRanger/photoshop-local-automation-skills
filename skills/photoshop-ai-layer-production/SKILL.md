@@ -30,7 +30,7 @@ description: 将平面位图或 AI 拆分素材组装为可编辑 PSD/PSB，并�
 3. 冻结源文件完整路径、哈希、尺寸、DPI、色彩模式、输出路径及不覆盖边界。运行 `scripts/inventory_sources.py`，为每个任务复制 `examples/job.example.json`。
 4. 把源图放入本机 ComfyUI，运行 `scripts/run_qwen_layered.py`。默认 FP8、1024 长边、8 层、20 步、CFG 2.5；高质量复核可用 50 步、CFG 4.0。源图始终只发往 `127.0.0.1`。
 5. 运行 `scripts/make_contact_sheet.py` 并查看完整图、逐层 RGBA 与重新合成图。Qwen 不提供语义名称和 z-index；接收方 AI 必须按画面证据填写 `layer-map.json`，不可凭固定层号套用另一张图。
-6. 运行 `scripts/restore_original_size_layers.py`，把 AI RGBA 放大回原画布；需要保留原像素色彩的前景层使用 `original_rgb_masked`，AI 补全背景使用 `ai_rgba` 并明确标注为推断内容。
+6. 对照原图确认回执中的 source_sha256。模型输出需填写同轮 receipt.json 中的 run_id，传入含该回执的运行根目录。手动分层时去掉 run_id，在 input_sha256 中列出独立核准的每个输入 PNG 文件名与 SHA-256。组装任务的 asset_receipt 指向恢复目录生成的 receipt.json。运行 `scripts/restore_original_size_layers.py`，把 AI RGBA 放大回原画布；需要保留原像素色彩的前景层使用 `original_rgb_masked`，AI 补全背景使用 `ai_rgba` 并明确标注为推断内容。
 7. 资产完成后运行 `scripts/validate_production_manifest.py`。需要写入 Photoshop 时先读 [实时控制与保存边界](references/live-control.md)，再运行 `scripts/assemble_photoshop_document.ps1 -JobJson <任务清单>`。只附着可见、响应正常、由用户打开的 Photoshop，且只另存新 PSD/PSB。
 8. 需要真实文字层时，按 [可编辑文字重建](references/text-reconstruction.md) 使用 `scripts/text/` 中的 Windows OCR、字体清单、字体拟合和文字层写入链；OCR 与字体拟合置信度分别保留。
 9. 完成后运行 `scripts/verify_delivery.py`，并以 Photoshop 保存—关闭—重开后的图层结构、尺寸、默认可见性和人工视觉检查为最终验收。

@@ -1,6 +1,7 @@
 {
   "schema": "photoshop_ai_layer_job_v1",
   "source_image": "C:\\work\\source.png",
+  "asset_receipt": "C:\\work\\full_layers\\receipt.json",
   "output_document": "C:\\work\\source_layered.psb",
   "reference_layer_name": "原图参考_锁定",
   "reference_visible": false,

@@ -2,7 +2,7 @@
   "schema": "photoshop_ai_layer_skill_package_v1",
   "generated_at": "2026-12-31",
   "file_count": 38,
-  "total_bytes": 130826,
+  "total_bytes": 133820,
   "files": [
     {
       "path": "agents/openai.yaml",
@@ -21,13 +21,13 @@
     },
     {
       "path": "examples/job.example.json",
-      "bytes": 761,
-      "sha256": "ddb5a1965a9abbfc769cae74d058fb46eae301f2ba3a257de3eefe2d56b45abd"
+      "bytes": 819,
+      "sha256": "649f3a97936382fec172a31e7591554163c2ab3a171691c684a31bdd2bd91e68"
     },
     {
       "path": "examples/layer-map.example.json",
-      "bytes": 593,
-      "sha256": "395a8d4d01991591255052c5b7d69d43393ff29ce20a8713da280c3a576fd54d"
+      "bytes": 715,
+      "sha256": "8449b82be90b7eded762f13b424d35a82682c8fea83017d1b08401c4fc6044f8"
     },
     {
       "path": "licenses/THIRD_PARTY.md",
@@ -36,8 +36,8 @@
     },
     {
       "path": "PORTABLE_README.md",
-      "bytes": 3092,
-      "sha256": "840e599292c98d09da9237e31fe46553a3d3d4842c822aa86cb4ffd02166f134"
+      "bytes": 3426,
+      "sha256": "851d6454abf0785970fe46c55b64652461dfb0f7267e5b22f1f7c5da746b9d4a"
     },
     {
       "path": "references/layer-production.md",
@@ -111,8 +111,8 @@
     },
     {
       "path": "scripts/run_qwen_layered.py",
-      "bytes": 7320,
-      "sha256": "a44f242da9cfd6062238b39d6cb5932bfcc72b8ccef24f28b25d1757acb2b5d2"
+      "bytes": 9258,
+      "sha256": "97879b2be7d2448074c1ada0d60a693de9a96831b3ef45350b7ae8c4ef6b5885"
     },
     {
       "path": "scripts/staged_file.py",
@@ -181,13 +181,13 @@
     },
     {
       "path": "SKILL.md",
-      "bytes": 6404,
-      "sha256": "22ed1aca0a94124e0e966d81c50c24af56b77ab262ddd9ff366096302877c33f"
+      "bytes": 6732,
+      "sha256": "15c1d0d5ef04198cee356b706332ba9b163ca5fbcc3a2ff31753ca6c1183bc16"
     },
     {
       "path": "tests/smoke_test.py",
-      "bytes": 3381,
-      "sha256": "22030897b16e30a7e15b22c56679f9d75bbd7fc704725be6a5bba8da531a75f4"
+      "bytes": 3595,
+      "sha256": "166e03397962c502b4d92cbfbfa5c35f2229812878cd378a65244f35f1287421"
     },
     {
       "path": "workflows/qwen_image_layered_api.md",
